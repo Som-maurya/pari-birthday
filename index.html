@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Pari</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <div class="star-field"></div>
+    <div class="heart-overlay"></div>
+
+    <div id="floatingBannerContainer"></div>
+
+    <header class="hero-section">
+      <div class="hero-layer hero-layer-top"></div>
+      <div class="hero-layer hero-layer-middle"></div>
+      <div class="hero-layer hero-layer-bottom"></div>
+
+      <div class="hero-content">
+        <p class="hero-subtitle">A Beautiful Birthday Tribute for Pari Saxena</p>
+        <h1>Happy Birthday Pari! <span>🎉</span></h1>
+        <p class="hero-text">From your friend Som, with all my love, magic, and warm wishes.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="openModal()">Open Birthday Message 💌</button>
+          <button class="btn btn-accent" id="magicButton">Create Magic ✨</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="game-section">
+        <div class="section-heading">
+          <span>Fun Time Game</span>
+          <h2>Catch Pari's Birthday Happiness! 🧸</h2>
+        </div>
+        <div class="game-container">
+          <p class="game-instruction">Som ki taraf se aane wali khushiyon (🎂, 💖, 🎁, 🌟) ko basket me catch karo! 20 points banana hai. Warning: 💣 bomb se bachna!</p>
+          <div class="game-stats">
+            <div class="score-board">Score: <span id="gameScore">0</span></div>
+            <button class="btn btn-accent" id="startGameBtn" onclick="startCuteGame()">Start Game 🎮</button>
+          </div>
+          <div class="game-canvas" id="gameCanvas">
+            <div class="basket" id="gameBasket">🧺</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="shayari-section">
+        <div class="section-heading">
+          <span>Shayari for Pari</span>
+          <h2>Pal Pal Mein Khushiyon Ka Ehsaas</h2>
+          <p style="color: #dcb3ff; font-size: 0.95rem; text-align: center; margin-top: 5px;">Tap on each box to reveal a beautiful surprise secret! 🎁👇</p>
+        </div>
+        <div class="shayari-grid">
+          <div class="shayari-card-wrapper" onclick="this.classList.toggle('flipped')">
+            <div class="shayari-card-inner">
+              <div class="shayari-card-front">
+                <div class="gift-box-icon">🎁</div>
+                <p class="gift-box-text">Pari, Open This Gift ✨</p>
+              </div>
+              <div class="shayari-card-back">
+                <p class="shayari-line">"Tumhari muskarahatt mein basi hai khushiyon ki bahar,</p>
+                <p class="shayari-line">Tumhari meherbani se saja hai mera sansaar!"</p>
+                <p class="shayari-translation">(Your smile carries the spring of joy, your kindness adorns my world.)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="shayari-card-wrapper" onclick="this.classList.toggle('flipped')">
+            <div class="shayari-card-inner">
+              <div class="shayari-card-front">
+                <div class="gift-box-icon">💝</div>
+                <p class="gift-box-text">Secret Message Inside 🌸</p>
+              </div>
+              <div class="shayari-card-back">
+                <p class="shayari-line">"Tumhari khubsurti mein hai alfat ka noor,</p>
+                <p class="shayari-line">Tumhari khushiyon se hoon main farifta hamesha।"</p>
+                <p class="shayari-translation">(Your beauty holds the light of affection, your happiness enchants me forever.)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="shayari-card-wrapper" onclick="this.classList.toggle('flipped')">
+            <div class="shayari-card-inner">
+              <div class="shayari-card-front">
+                <div class="gift-box-icon">👑</div>
+                <p class="gift-box-text">Som's Dil Ki Baat 💫</p>
+              </div>
+              <div class="shayari-card-back">
+                <p class="shayari-line">"Dil ki gehraion se nikli hai yeh baat,</p>
+                <p class="shayari-line">Tum ho bahut khas, tum ho meri bahut badi daulat।"</p>
+                <p class="shayari-translation">(This comes from the depths of my heart, you are very special, you are my greatest treasure.)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="shayari-card-wrapper" onclick="this.classList.toggle('flipped')">
+            <div class="shayari-card-inner">
+              <div class="shayari-card-front">
+                <div class="gift-box-icon">🔮</div>
+                <p class="gift-box-text">Click To Unlock Magic 🎀</p>
+              </div>
+              <div class="shayari-card-back">
+                <p class="shayari-line">"Har lamha tumhare saath hai safar khushiyon ka,</p>
+                <p class="shayari-line">Har din hai ek naya rang, har lamha hai naya geet।"</p>
+                <p class="shayari-translation">(Every moment with you is a journey of happiness, every day is a new color, every moment is a new song.)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery-section">
+        <div class="section-heading">
+          <span>Memories Gallery</span>
+          <h2>Beautiful Frames for Pari, Friends & Teachers</h2>
+          <p style="color: #dcb3ff; font-size: 0.95rem; text-align: center; margin-top: 5px;">Click the photos to read Som's special secret notes! ✉️⭐</p>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-item special-photo" onclick="showPhotoNote(1)">
+            <img src="Pics/Pic1.jpeg" alt="Pari special photo" class="gallery-image" />
+            <div class="photo-caption">Our Birthday Queen 👑✨</div>
+            <div class="polaroid-note-btn">Tap to read Note ✉️</div>
+          </div>
+          <div class="gallery-item" onclick="showPhotoNote(2)">
+            <img src="Pics/Pic2.jpeg" alt="Gallery image 2" class="gallery-image" />
+            <div class="polaroid-note-btn">Bhavya & Friends Note ⭐</div>
+          </div>
+          <div class="gallery-item" onclick="showPhotoNote(3)">
+            <img src="Pics/Pic3.jpeg" alt="Gallery image 3" class="gallery-image" />
+            <div class="polaroid-note-btn">Best Squad Note ⭐</div>
+          </div>
+          <div class="gallery-item" onclick="showPhotoNote(4)">
+            <img src="Pics/Pic4.jpeg" alt="Gallery image 4" class="gallery-image" />
+            <div class="polaroid-note-btn">Fav Teacher Note ⭐</div>
+          </div>
+          <div class="gallery-item" onclick="showPhotoNote(5)">
+            <img src="Pics/Pic5.jpeg" alt="Gallery image 5" class="gallery-image" />
+            <div class="polaroid-note-btn">Inspiration Note ⭐</div>
+          </div>
+          <div class="gallery-item" onclick="showPhotoNote(6)">
+            <img src="Pics/Pic6.jpeg" alt="Gallery image 6" class="gallery-image" />
+            <div class="polaroid-note-btn">Happy Memories ⭐</div>
+          </div>
+          <div class="gallery-item" onclick="showPhotoNote(7)">
+            <img src="Pics/Pic7.jpeg" alt="Gallery image 7" class="gallery-image" />
+            <div class="polaroid-note-btn">School/College Days ⭐</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" onclick="handleBackdropClick(event)"></div>
+  <div class="modal-panel" id="birthdayModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close message">×</button>
+    <div class="modal-content text-scrollable">
+      <h2 id="modalTitle">Arey Suno Pari! 👑✨</h2>
+      <p>Finally tumhara birthday aa hi gaya! Vaise to tum pure saal mujhe pareshan karti ho, but aaj ke din sab maaf! Aaj tum jo bolo wo sir-aankhon par (but thoda budget me bolna haan! 😂).</p>
+      
+      <p>Honestly bolu toh, I am super duper grateful ki tum meri life me ho. Tumhari wo bina baat ki hasi, tumhara choti-choti baaton pe gussa ho jana, aur phir khud hi bhool jana—yeh sab meri life me alag hi mithaas gholt hain. Tum sach me ek aisi 'Rare Gem' ho jo bohot dhundhne se milti hai (ya shayad kismat achi thi meri ki mil gayi!).</p>
+      
+      <p>God se yahi dua hai ki tumhara ye saal bohot saari khushiyon, shopping, mastiyoon aur chocolate se bhara rahe. Tum hamesha aise hi cute tareeqe se haste raho, kyunki tumhari smile pure room me light bhar deti hai (aur lights ka bill bhi bachta hai 😉).</p>
+      
+      <p>Janamdin Mubarak ho meri sabse pyaari aur thodi si pagal dost ko! Stay amazing, stay cute, aur party kab de rahi ho ye jaldi batao!</p>
+      
+      <p class="modal-signature">Tumhara Sabse Acha Dost,<br>Som ❤️</p>
+      <button class="btn btn-primary btn-full" onclick="closeModal()">Chal Ab Cake Kaat! 🎂</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="noteModalBackdrop" onclick="closeNoteModal()"></div>
+  <div class="modal-panel" id="photoNoteModal">
+    <div class="modal-content text-center">
+      <button class="modal-close" onclick="closeNoteModal()">×</button>
+      <h2 style="color: #ff7ebb; margin-bottom: 1rem;">Som's Secret Note ✍️✨</h2>
+      <p id="noteModalText" style="font-size: 1.15rem; line-height: 1.8; color: #fff;"></p>
+      <button class="btn btn-primary" style="margin-top: 1.5rem;" onclick="closeNoteModal()">Sweet! 🥰</button>
+    </div>
+  </div>
+
+  <div class="magic-surprise-modal" id="magicSurpriseModal">
+    <div class="surprise-box">
+      <div class="surprise-emoji">🎂✨</div>
+      <h2>HAPPY BIRTHDAY PARI!</h2>
+      <p>Aap jahan bhi raho, hamesha aise hi muskurate raho! You deserve all the magic in the universe today. 🌟</p>
+      <button class="btn btn-primary" onclick="closeMagicSurprise()">Thank You! 💖</button>
+    </div>
+  </div>
+
+  <div class="magic-surprise-modal" id="gameWinnerModal">
+    <div class="surprise-box winner-card-glow">
+      <div class="winner-fireworks">🎆✨🎉</div>
+      <div class="surprise-emoji">👑🎁💖</div>
+      <h2>Superb Performance Pari!</h2>
+      <p style="font-size: 1.15rem; line-height: 1.7; color: #fff; text-shadow: 0 0 10px rgba(255,126,187,0.5); margin: 1.5rem 0;">
+        Wow Pari! Aapne toh kamaal hi kar diya aur pure 20 points score kar liye! 🥳 <br><br>
+        Som ki taraf se aapko bohot saara pyaar, duayein aur dher saare secret surprises milne wale hain! 🎁💝✨
+      </p>
+      <button class="btn btn-primary" onclick="closeWinnerModal()">Thank You Som! 🥰</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
